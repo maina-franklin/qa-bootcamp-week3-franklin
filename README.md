@@ -56,3 +56,12 @@ You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tes
 from chatbot import ask, all_answers
 from agent import run_agent
 ```
+## Day 12: SQL data quality and Python basics
+
+| Path | What it does | How to run |
+|---|---|---|
+| `sql/data-quality.sql` | Five queries that find rows breaking data rules in `data/shop.db`: orders with a missing customer, duplicate customer emails, order items with quantity below 1, products with negative stock, and orders with no items. A query that returns rows means the rule is broken. Also includes a stretch query comparing each order's total with the sum of its items. | Open `data/shop.db` in DBeaver, then run each query |
+| `python_basics/dictionaries.py` | Practice with Python dictionaries, including `.get()` for safe lookups | `python python_basics/dictionaries.py` |
+| `python_basics/functions.py` | Practice with defining and calling functions | `python python_basics/functions.py` |
+| `python_basics/conditionals.py` | Practice with `if`, `elif`, `else` and checking for `None` | `python python_basics/conditionals.py` |
+| `src/profile_validator.py` | Python port of my TypeScript validator. `is_notified(user)` returns the `notifications` value, or `False` when `settings` or `notifications` is missing, without errors | `python src/profile_validator.py` |
