@@ -65,7 +65,41 @@ from agent import run_agent
 | `python_basics/functions.py` | Practice with defining and calling functions | `python python_basics/functions.py` |
 | `python_basics/conditionals.py` | Practice with `if`, `elif`, `else` and checking for `None` | `python python_basics/conditionals.py` |
 | `src/profile_validator.py` | Python port of my TypeScript validator. `is_notified(user)` returns the `notifications` value, or `False` when `settings` or `notifications` is missing, without errors | `python src/profile_validator.py` |
+
 ## Running tests
 
 - `pytest` runs the regression tests in `tests/`.
 - `pytest experiments/` runs today's experiments.
+
+## Day 13: Automated tests
+
+Run all tests from the project root (the folder containing `data/` and `tests/`):
+
+```bash
+pytest
+```
+
+Run a single file, for example the data tests:
+
+```bash
+pytest tests/test_shop_data.py -v
+```
+
+| Test file | What it covers |
+|---|---|
+| `tests/conftest.py` | Shared fixtures: `cart` creates and deletes a cart through the API, and `db` opens `data/shop.db` read-only and closes it afterwards |
+| `tests/test_setup.py` | Checks the environment is ready (Python 3.9 or newer) |
+| `tests/test_pytest_basics.py` | Practice tests for pytest basics: asserts, parametrize and expected exceptions |
+| `tests/test_profile_validator.py` | Tests `is_notified(user)`, including users with missing `settings` or `notifications` |
+| `tests/test_api.py` | Checks the products API returns 200, a positive total, and a first product with a name and price |
+| `tests/test_cart.py` | Adds a product to a cart and reads it back; also a test that a missing quantity is rejected, marked xfail because the API returns 404 instead of 422 |
+| `tests/test_shop_data.py` | Runs the first two data-quality rules from `sql/data-quality.sql` and asserts that no rows break them |
+
+### Tests that fail on purpose
+
+Two tests in `tests/test_shop_data.py` are expected to fail, because `data/shop.db` really contains rows that break the rules:
+
+- `test_every_order_has_a_customer`: 3 orders (ids 1, 24 and 48) point to customer ids 9003, 9002 and 9001, which do not exist.
+- `test_no_two_customers_share_an_email`: 2 emails are each used by 2 different customers.
+
+A full run should end with `2 failed, 18 passed, 1 xfailed`.
