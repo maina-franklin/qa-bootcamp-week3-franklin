@@ -65,3 +65,7 @@ from agent import run_agent
 | `python_basics/functions.py` | Practice with defining and calling functions | `python python_basics/functions.py` |
 | `python_basics/conditionals.py` | Practice with `if`, `elif`, `else` and checking for `None` | `python python_basics/conditionals.py` |
 | `src/profile_validator.py` | Python port of my TypeScript validator. `is_notified(user)` returns the `notifications` value, or `False` when `settings` or `notifications` is missing, without errors | `python src/profile_validator.py` |
+## Running tests
+
+- `pytest` runs the regression tests in `tests/`.
+- `pytest experiments/` runs today's experiments.
