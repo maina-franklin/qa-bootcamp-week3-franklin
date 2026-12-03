@@ -67,3 +67,15 @@ if __name__ == "__main__":
     for i in sorted(all_answers(), key=lambda i: similarity(i["question"], i["answer"])):
         print(i["id"], LABELS[i["id"]], round(similarity(i["question"], i["answer"]), 3))
     print_table("Similarity", lambda q, a: similarity(q, a) >= THRESHOLD)
+
+    # ---------- Pass at k ----------
+from chatbot import ask
+
+QUESTION_1 = "Can I return a hammer I bought 3 weeks ago?"
+
+
+def test_pass_at_k():
+    answers = [ask(QUESTION_1) for _ in range(10)]
+    passed = sum(rule_check(QUESTION_1, answer) for answer in answers)
+    print(f"PASS_AT_K {passed}/10")
+    assert passed >= 8, f"only {passed}/10 answers passed"
