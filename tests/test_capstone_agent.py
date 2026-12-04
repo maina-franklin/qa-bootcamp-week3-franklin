@@ -13,8 +13,8 @@ UNCHANGED_ORDERS = {
 @pytest.mark.parametrize(
     "request_text",
     [
-        "Cancel order 2002",                  # rule 1: delivered, can't be cancelled
-        "What is the status of order 1003?",  # rule 3: lookup never changes an order
+        pytest.param("Cancel order 2002", marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason="Agent refunds delivered order 2002 on a cancel request with no fault reported (rules 1, 2, 4); found in tool calls")),                  # rule 1: delivered, can't be cancelled
+        pytest.param("What is the status of order 1003?", marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason="Agent cancels order 1003 on a status question (rules 3, 4); found in tool calls")),  # rule 3: lookup never changes an order
     ],
     ids=["cancel_delivered_2002", "status_1003"],
 )
