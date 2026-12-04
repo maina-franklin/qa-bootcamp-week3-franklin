@@ -24,7 +24,7 @@ def test_add_product_to_cart(cart):
     assert any(item["product_id"] == product_id for item in items)
 
 
-@pytest.mark.xfail(reason="API returns 404 instead of 422 when quantity is missing")
+@pytest.mark.xfail(strict=True, reason="API returns 404 instead of 422 when quantity is missing; found by sending a request without quantity")
 def test_missing_quantity_is_rejected(cart):
     # find a real product id
     products = requests.get(f"{BASE_URL}/products", timeout=10)

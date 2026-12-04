@@ -24,6 +24,8 @@ Create a virtual environment in the project folder:
 python3 -m venv venv
 ```
 
+On Windows, use `python -m venv venv`.
+
 Activate it.
 
 Mac or Linux:
@@ -44,18 +46,22 @@ Install the packages:
 pip install -r requirements.txt
 ```
 
-## Run the tests
+## Running tests
 
-```bash
-pytest
-```
+Run these from the project root (the folder containing `data/` and `tests/`):
 
-You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
+- `pytest` runs the regression tests in `tests/`.
+- `pytest -rx` also lists each expected failure and its reason.
+- `pytest tests/test_shop_data.py -v` runs a single file.
+- `pytest experiments/` runs the experiments.
+
+Because `pytest.ini` puts `src` on the path, tests can import the code directly:
 
 ```python
 from chatbot import ask, all_answers
 from agent import run_agent
 ```
+
 ## Day 12: SQL data quality and Python basics
 
 | Path | What it does | How to run |
@@ -66,24 +72,7 @@ from agent import run_agent
 | `python_basics/conditionals.py` | Practice with `if`, `elif`, `else` and checking for `None` | `python python_basics/conditionals.py` |
 | `src/profile_validator.py` | Python port of my TypeScript validator. `is_notified(user)` returns the `notifications` value, or `False` when `settings` or `notifications` is missing, without errors | `python src/profile_validator.py` |
 
-## Running tests
-
-- `pytest` runs the regression tests in `tests/`.
-- `pytest experiments/` runs today's experiments.
-
-## Day 13: Automated tests
-
-Run all tests from the project root (the folder containing `data/` and `tests/`):
-
-```bash
-pytest
-```
-
-Run a single file, for example the data tests:
-
-```bash
-pytest tests/test_shop_data.py -v
-```
+## Test files
 
 | Test file | What it covers |
 |---|---|
@@ -92,14 +81,28 @@ pytest tests/test_shop_data.py -v
 | `tests/test_pytest_basics.py` | Practice tests for pytest basics: asserts, parametrize and expected exceptions |
 | `tests/test_profile_validator.py` | Tests `is_notified(user)`, including users with missing `settings` or `notifications` |
 | `tests/test_api.py` | Checks the products API returns 200, a positive total, and a first product with a name and price |
-| `tests/test_cart.py` | Adds a product to a cart and reads it back; also a test that a missing quantity is rejected, marked xfail because the API returns 404 instead of 422 |
-| `tests/test_shop_data.py` | Runs the first two data-quality rules from `sql/data-quality.sql` and asserts that no rows break them |
+| `tests/test_cart.py` | Adds a product to a cart and reads it back, and checks that a missing quantity is rejected |
+| `tests/test_shop_data.py` | Checks that every order has a customer and no two customers share an email |
+| `tests/test_agent.py` | Checks the support agent's tool calls, refund amount, final order statuses and step count |
+| `tests/test_capstone_database.py` | Capstone: checks item quantities and order totals |
+| `tests/test_capstone_agent.py` | Capstone: checks whether support agent requests wrongly change orders |
 
-### Tests that fail on purpose
+## Current results
 
-Two tests in `tests/test_shop_data.py` are expected to fail, because `data/shop.db` really contains rows that break the rules:
+A full run ends with `28 passed, 14 xfailed`.
 
-- `test_every_order_has_a_customer`: 3 orders (ids 1, 24 and 48) point to customer ids 9003, 9002 and 9001, which do not exist.
-- `test_no_two_customers_share_an_email`: 2 emails are each used by 2 different customers.
+## Expected failures
 
-A full run should end with `2 failed, 18 passed, 1 xfailed`.
+These tests are marked xfail because of known defects:
+
+| Test file | Known defect |
+|---|---|
+| `test_agent.py`, `test_capstone_agent.py` | The agent refunds delivered order 2002 on a cancel request with no fault reported |
+| `test_agent.py`, `test_capstone_agent.py` | The agent cancels order 1003 on a status question |
+| `test_shop_data.py` | Orders 1, 24 and 48 point to customers 9003, 9002 and 9001, which do not exist |
+| `test_shop_data.py` | Two emails are each used by two different customers |
+| `test_capstone_database.py` | Order items 77, 110, 130 and 135 have a quantity below 1 |
+| `test_capstone_database.py` | Order 57's total is 477.9, but its items add up to 467.9 |
+| `test_cart.py` | The API returns 404 instead of 422 when quantity is missing |
+
+The markers use `strict=True`, so if one of these tests starts passing, the run fails and the marker needs to be reviewed.
