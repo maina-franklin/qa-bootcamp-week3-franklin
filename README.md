@@ -89,7 +89,7 @@ from agent import run_agent
 
 ## Current results
 
-A full run ends with `28 passed, 14 xfailed`.
+A full run ends with 28 passed, 14 xfailed (checked on 11 Dec 2026 at commit a1183b8).
 
 ## Expected failures
 
