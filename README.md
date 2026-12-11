@@ -89,7 +89,7 @@ from agent import run_agent
 
 ## Current results
 
-A full run ends with 28 passed, 14 xfailed (checked on 11 Dec 2026 at commit 7a65e7f).
+A full run ends with 29 passed, 13 xfailed (checked on 11 Dec 2026 at commit fc8814f).
 
 ## Expected failures
 
@@ -103,6 +103,5 @@ These tests are marked xfail because of known defects:
 | `test_shop_data.py` | Two emails are each used by two different customers |
 | `test_capstone_database.py` | Order items 77, 110, 130 and 135 have a quantity below 1 |
 | `test_capstone_database.py` | Order 57's total is 477.9, but its items add up to 467.9 |
-| `test_cart.py` | The API returns 404 instead of 422 when quantity is missing |
 
 The markers use `strict=True`, so if one of these tests starts passing, the run fails and the marker needs to be reviewed.
