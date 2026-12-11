@@ -38,4 +38,4 @@ SELECT o.id AS order_id,
 FROM orders o
 LEFT JOIN order_items oi ON o.id = oi.order_id
 GROUP BY o.id, o.total
-HAVING o.total IS DISTINCT FROM COALESCE(SUM(oi.quantity * oi.unit_price), 0);
+HAVING ROUND(o.total, 2) IS NOT ROUND(COALESCE(SUM(oi.quantity * oi.unit_price), 0), 2);

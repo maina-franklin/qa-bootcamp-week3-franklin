@@ -1,6 +1,6 @@
 users = [
     {"id": 1, "username": "maina_franklin", "settings": {"notifications": True}},
-    {"id": 2, "username": "maina_franklin"},
+    {"id": 2, "username": "guest_shopper"},
     {"id": 3, "username": "Albert_Camus", "settings": {}},
 ]
 
